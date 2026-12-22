@@ -20,7 +20,8 @@ header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-conte
 h1{font-size:24px;margin:0}
 .acciones{display:flex;flex-wrap:wrap;gap:8px}
 #tema{color:var(--texto);background:var(--caja);border:1px solid var(--linea);padding:8px 14px;border-radius:8px}
-#tema:hover{border-color:var(--marca)}
+#inicio{display:grid;place-items:center;color:var(--texto);background:var(--caja);border:1px solid var(--linea);padding:0 10px;border-radius:8px}
+#tema:hover,#inicio:hover{border-color:var(--marca)}
 #manual{background:#c2410c;color:#fff;font-weight:600;text-decoration:none;padding:9px 16px;border-radius:8px}
 #manual:hover{background:#9a3412}
 input{width:100%;padding:14px 16px;font:inherit;font-size:19px;color:inherit;background:var(--caja);border:2px solid var(--linea);border-radius:10px}
@@ -59,12 +60,12 @@ ul{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--linea);d
 li button{width:100%;color:var(--texto);overflow-wrap:anywhere}
 li button:hover{color:var(--marca)}
 footer{margin-top:28px;color:var(--suave);font-size:13px}
-@media (max-width:520px){.barra{padding:12px 0 10px}header{margin-bottom:8px}h1{font-size:19px}#tema,#manual{font-size:14px;padding:6px 11px}input{padding:10px 13px;font-size:17px}.fila button+.ws{margin-left:0;display:flex;width:max-content;margin-block:3px}.cab{align-items:flex-start}.foto{width:92px;height:64px}.fila{flex-wrap:wrap;gap:4px 12px}.fila .abrir{flex-basis:100%;padding-left:88px}}
+@media (max-width:520px){.barra{padding:12px 0 10px}header{margin-bottom:8px}h1{font-size:19px}.acciones{gap:6px}#tema,#manual{font-size:13px;padding:7px 10px}#inicio{padding:0 7px}#inicio svg{width:20px;height:20px}input{padding:10px 13px;font-size:17px}.fila button+.ws{margin-left:0;display:flex;width:max-content;margin-block:3px}.cab{align-items:flex-start}.foto{width:92px;height:64px}.fila{flex-wrap:wrap;gap:4px 12px}.fila .abrir{flex-basis:100%;padding-left:88px}}
 </style>
 </head>
 <body>
 <main>
-<div class="barra"><header><h1><label for="q">Buscador de Virtual Labs</label></h1><div class="acciones"><button type="button" id="tema"></button><a id="manual" href="https://virtuallabs.universidadviu.com/Virtual_Labs.pdf" target="_blank" rel="noopener">Manual de uso (Alumnos)</a></div></header>
+<div class="barra"><header><h1><label for="q">Buscador de Virtual Labs</label></h1><div class="acciones"><button type="button" id="inicio" aria-label="Inicio" title="Inicio"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v7"/></svg></button><button type="button" id="tema"></button><a id="manual" href="https://virtuallabs.universidadviu.com/Virtual_Labs.pdf" target="_blank" rel="noopener">Manual de uso (Alumnos)</a></div></header>
 <input id="q" type="search" placeholder="Escribe una herramienta o un laboratorio" autocomplete="off" spellcheck="false" autofocus></div>
 <div id="r" aria-live="polite"></div>
 <footer id="pie"></footer>
@@ -174,6 +175,7 @@ $t.addEventListener('click',()=>{
   textoTema();
 });
 textoTema();
+document.getElementById('inicio').addEventListener('click',()=>{$q.value='';pintar();scrollTo(0,0)});
 $q.addEventListener('input',()=>{pintar();scrollTo(0,0)});
 $r.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(b){$q.value=b.dataset.ir;pintar();$q.focus();scrollTo(0,0)}});
 if(COPIA)try{
