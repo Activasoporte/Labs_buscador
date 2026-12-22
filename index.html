@@ -14,7 +14,8 @@ try{if(localStorage.getItem('tema')==='claro')document.documentElement.dataset.t
 :root[data-tema="claro"]{color-scheme:light;--fondo:#f6f5f3;--caja:#fff;--texto:#1f1d1b;--suave:#69635d;--linea:#dedad5;--marca:#c2410c}
 *{box-sizing:border-box}
 body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
-main{max-width:920px;margin:0 auto;padding:32px 16px}
+main{max-width:920px;margin:0 auto;padding:0 16px 32px}
+.barra{position:sticky;top:0;z-index:1;background:var(--fondo);padding:20px 0 12px;box-shadow:0 0 0 100vmax var(--fondo);clip-path:inset(0 -100vmax);border-bottom:1px solid var(--linea)}
 header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
 h1{font-size:24px;margin:0}
 .acciones{display:flex;flex-wrap:wrap;gap:8px}
@@ -58,13 +59,13 @@ ul{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--linea);d
 li button{width:100%;color:var(--texto);overflow-wrap:anywhere}
 li button:hover{color:var(--marca)}
 footer{margin-top:28px;color:var(--suave);font-size:13px}
-@media (max-width:520px){.fila button+.ws{margin-left:0;display:flex;width:max-content;margin-block:3px}.cab{align-items:flex-start}.foto{width:92px;height:64px}.fila{flex-wrap:wrap;gap:4px 12px}.fila .abrir{flex-basis:100%;padding-left:88px}}
+@media (max-width:520px){.barra{padding:12px 0 10px}header{margin-bottom:8px}h1{font-size:19px}#tema,#manual{font-size:14px;padding:6px 11px}input{padding:10px 13px;font-size:17px}.fila button+.ws{margin-left:0;display:flex;width:max-content;margin-block:3px}.cab{align-items:flex-start}.foto{width:92px;height:64px}.fila{flex-wrap:wrap;gap:4px 12px}.fila .abrir{flex-basis:100%;padding-left:88px}}
 </style>
 </head>
 <body>
 <main>
-<header><h1><label for="q">Buscador de Virtual Labs</label></h1><div class="acciones"><button type="button" id="tema"></button><a id="manual" href="https://virtuallabs.universidadviu.com/Virtual_Labs.pdf" target="_blank" rel="noopener">Manual de uso (Alumnos)</a></div></header>
-<input id="q" type="search" placeholder="Escribe una herramienta o un laboratorio" autocomplete="off" spellcheck="false" autofocus>
+<div class="barra"><header><h1><label for="q">Buscador de Virtual Labs</label></h1><div class="acciones"><button type="button" id="tema"></button><a id="manual" href="https://virtuallabs.universidadviu.com/Virtual_Labs.pdf" target="_blank" rel="noopener">Manual de uso (Alumnos)</a></div></header>
+<input id="q" type="search" placeholder="Escribe una herramienta o un laboratorio" autocomplete="off" spellcheck="false" autofocus></div>
 <div id="r" aria-live="polite"></div>
 <footer id="pie"></footer>
 </main>
@@ -173,7 +174,7 @@ $t.addEventListener('click',()=>{
   textoTema();
 });
 textoTema();
-$q.addEventListener('input',pintar);
+$q.addEventListener('input',()=>{pintar();scrollTo(0,0)});
 $r.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(b){$q.value=b.dataset.ir;pintar();$q.focus();scrollTo(0,0)}});
 if(COPIA)try{
   const n=leer(new TextDecoder().decode(Uint8Array.from(atob(COPIA),c=>c.charCodeAt(0))));
