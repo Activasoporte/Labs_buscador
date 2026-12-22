@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjE1ODYuNSAzOS43IDUyIDUyIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIC0xKSI+PHBhdGggZD0iTTE1OTAuODM2LDQ3LjA3NmgxMy4yMjVsOC45LDIxLjU5MywyLjc0LTYuNjA3LTMuNDY5LTguNjYxaDcuMDYxbDIuNjI0LTYuMzI1aDE0Ljk3NWwtMi42OCw1LjcxNmgtMTBsLTEuODc5LDQuNTE4aC00LjAwOGwxLjkyNyw1LjI2Mi02LjcyOSwxNi42MThoLTEuMjg5bC0xMS4wMzctMjYuNGgtOC44IiBmaWxsPSJub25lIiBzdHJva2U9IiNlNjUwMTQiIHN0cm9rZS13aWR0aD0iMi40Ii8+PHBhdGggZD0iTTE2MjcuMjA2LDU3LjU4bC0xMC44NzgsMjUuNDU2aC02Ljk5bC0xMC43Ni0yNS40NTZoLTUuNTg4bDEyLjY5MSwzMC4yNjNoMTQuMTgybDEyLjUyLTMwLjI2MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTY1MDE0IiBzdHJva2Utd2lkdGg9IjIuNCIvPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNTkwIDUxKSIgZmlsbD0iI2U2NTAxNCIvPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNTg4IDQ1KSIgZmlsbD0iI2U2NTAxNCIvPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNjI1IDU1KSIgZmlsbD0iI2U2NTAxNCIvPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNjMwIDU1KSIgZmlsbD0iI2U2NTAxNCIvPjwvZz48L3N2Zz4=">
 <title>Buscador de Virtual Labs</title>
 <script>
 // Oscuro por defecto; se recuerda si el usuario eligió claro
@@ -17,7 +18,8 @@ body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.45 "Segoe U
 main{max-width:920px;margin:0 auto;padding:0 16px 32px}
 .barra{position:sticky;top:0;z-index:1;background:var(--fondo);padding:20px 0 12px;box-shadow:0 0 0 100vmax var(--fondo);clip-path:inset(0 -100vmax);border-bottom:1px solid var(--linea)}
 header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
-h1{font-size:24px;margin:0}
+h1{font-size:24px;margin:0;display:flex;align-items:center;gap:12px}
+h1 img{height:38px;width:auto;flex:none}
 .acciones{display:flex;flex-wrap:wrap;gap:8px}
 #tema{color:var(--texto);background:var(--caja);border:1px solid var(--linea);padding:8px 14px;border-radius:8px}
 #inicio{display:grid;place-items:center;color:var(--texto);background:var(--caja);border:1px solid var(--linea);padding:0 10px;border-radius:8px}
@@ -60,12 +62,12 @@ ul{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--linea);d
 li button{width:100%;color:var(--texto);overflow-wrap:anywhere}
 li button:hover{color:var(--marca)}
 footer{margin-top:28px;color:var(--suave);font-size:13px}
-@media (max-width:520px){.barra{padding:12px 0 10px}header{margin-bottom:8px}h1{font-size:19px}.acciones{gap:6px}#tema,#manual{font-size:13px;padding:7px 10px}#inicio{padding:0 7px}#inicio svg{width:20px;height:20px}input{padding:10px 13px;font-size:17px}.fila button+.ws{margin-left:0;display:flex;width:max-content;margin-block:3px}.cab{align-items:flex-start}.foto{width:92px;height:64px}.fila{flex-wrap:wrap;gap:4px 12px}.fila .abrir{flex-basis:100%;padding-left:88px}}
+@media (max-width:520px){.barra{padding:12px 0 10px}header{margin-bottom:8px}h1{font-size:19px;gap:9px}h1 img{height:28px}.acciones{gap:6px}#tema,#manual{font-size:13px;padding:7px 10px}#inicio{padding:0 7px}#inicio svg{width:20px;height:20px}input{padding:10px 13px;font-size:17px}.fila button+.ws{margin-left:0;display:flex;width:max-content;margin-block:3px}.cab{align-items:flex-start}.foto{width:92px;height:64px}.fila{flex-wrap:wrap;gap:4px 12px}.fila .abrir{flex-basis:100%;padding-left:88px}}
 </style>
 </head>
 <body>
 <main>
-<div class="barra"><header><h1><label for="q">Buscador de Virtual Labs</label></h1><div class="acciones"><button type="button" id="inicio" aria-label="Inicio" title="Inicio"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v7"/></svg></button><button type="button" id="tema"></button><a id="manual" href="https://virtuallabs.universidadviu.com/Virtual_Labs.pdf" target="_blank" rel="noopener">Manual de uso (Alumnos)</a></div></header>
+<div class="barra"><header><h1><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjE1ODcgNDMgNTEuNSA0NS41Ij48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIC0xKSI+PHBhdGggZD0iTTE1OTAuODM2LDQ3LjA3NmgxMy4yMjVsOC45LDIxLjU5MywyLjc0LTYuNjA3LTMuNDY5LTguNjYxaDcuMDYxbDIuNjI0LTYuMzI1aDE0Ljk3NWwtMi42OCw1LjcxNmgtMTBsLTEuODc5LDQuNTE4aC00LjAwOGwxLjkyNyw1LjI2Mi02LjcyOSwxNi42MThoLTEuMjg5bC0xMS4wMzctMjYuNGgtOC44IiBmaWxsPSJub25lIiBzdHJva2U9IiNlNjUwMTQiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHBhdGggZD0iTTE2MjcuMjA2LDU3LjU4bC0xMC44NzgsMjUuNDU2aC02Ljk5bC0xMC43Ni0yNS40NTZoLTUuNTg4bDEyLjY5MSwzMC4yNjNoMTQuMTgybDEyLjUyLTMwLjI2MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTY1MDE0IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNTkwIDUxKSIgZmlsbD0iI2U2NTAxNCIvPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNTg4IDQ1KSIgZmlsbD0iI2U2NTAxNCIvPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNjI1IDU1KSIgZmlsbD0iI2U2NTAxNCIvPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNjMwIDU1KSIgZmlsbD0iI2U2NTAxNCIvPjwvZz48L3N2Zz4=" alt=""><label for="q">Buscador de Virtual Labs</label></h1><div class="acciones"><button type="button" id="inicio" aria-label="Inicio" title="Inicio"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v7"/></svg></button><button type="button" id="tema"></button><a id="manual" href="https://virtuallabs.universidadviu.com/Virtual_Labs.pdf" target="_blank" rel="noopener">Manual de uso (Alumnos)</a></div></header>
 <input id="q" type="search" placeholder="Escribe una herramienta o un laboratorio" autocomplete="off" spellcheck="false" autofocus></div>
 <div id="r" aria-live="polite"></div>
 <footer id="pie"></footer>
