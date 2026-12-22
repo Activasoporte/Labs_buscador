@@ -5,14 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Buscador de Virtual Labs</title>
+<script>
+// Oscuro por defecto; se recuerda si el usuario eligió claro
+try{if(localStorage.getItem('tema')==='claro')document.documentElement.dataset.tema='claro'}catch(e){}
+</script>
 <style>
-:root{--fondo:#f6f5f3;--caja:#fff;--texto:#1f1d1b;--suave:#69635d;--linea:#dedad5;--marca:#c2410c}
-@media (prefers-color-scheme:dark){:root{--fondo:#191817;--caja:#242220;--texto:#f1eeea;--suave:#aba49c;--linea:#3b3835;--marca:#ff9466}}
+:root{color-scheme:dark;--fondo:#191817;--caja:#242220;--texto:#f1eeea;--suave:#aba49c;--linea:#3b3835;--marca:#ff9466}
+:root[data-tema="claro"]{color-scheme:light;--fondo:#f6f5f3;--caja:#fff;--texto:#1f1d1b;--suave:#69635d;--linea:#dedad5;--marca:#c2410c}
 *{box-sizing:border-box}
 body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
 main{max-width:920px;margin:0 auto;padding:32px 16px}
 header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
 h1{font-size:24px;margin:0}
+.acciones{display:flex;flex-wrap:wrap;gap:8px}
+#tema{color:var(--texto);background:var(--caja);border:1px solid var(--linea);padding:8px 14px;border-radius:8px}
+#tema:hover{border-color:var(--marca)}
 #manual{background:#c2410c;color:#fff;font-weight:600;text-decoration:none;padding:9px 16px;border-radius:8px}
 #manual:hover{background:#9a3412}
 input{width:100%;padding:14px 16px;font:inherit;font-size:19px;color:inherit;background:var(--caja);border:2px solid var(--linea);border-radius:10px}
@@ -56,7 +63,7 @@ footer{margin-top:28px;color:var(--suave);font-size:13px}
 </head>
 <body>
 <main>
-<header><h1><label for="q">Buscador de Virtual Labs</label></h1><a id="manual" href="https://virtuallabs.universidadviu.com/Virtual_Labs.pdf" target="_blank" rel="noopener">Manual de uso (Alumnos)</a></header>
+<header><h1><label for="q">Buscador de Virtual Labs</label></h1><div class="acciones"><button type="button" id="tema"></button><a id="manual" href="https://virtuallabs.universidadviu.com/Virtual_Labs.pdf" target="_blank" rel="noopener">Manual de uso (Alumnos)</a></div></header>
 <input id="q" type="search" placeholder="Escribe una herramienta o un laboratorio" autocomplete="off" spellcheck="false" autofocus>
 <div id="r" aria-live="polite"></div>
 <footer id="pie"></footer>
@@ -158,6 +165,14 @@ $r.addEventListener('error',e=>{
   delete e.target.dataset.foto;
   if(FOTOS[f])e.target.src=FOTOS[f];else e.target.style.visibility='hidden';
 },true);
+const $t=document.getElementById('tema'),raiz=document.documentElement;
+const textoTema=()=>{$t.textContent=raiz.dataset.tema?'Modo oscuro':'Modo claro'};
+$t.addEventListener('click',()=>{
+  if(raiz.dataset.tema)delete raiz.dataset.tema;else raiz.dataset.tema='claro';
+  try{localStorage.setItem('tema',raiz.dataset.tema||'oscuro')}catch(e){}
+  textoTema();
+});
+textoTema();
 $q.addEventListener('input',pintar);
 $r.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(b){$q.value=b.dataset.ir;pintar();$q.focus();scrollTo(0,0)}});
 if(COPIA)try{
